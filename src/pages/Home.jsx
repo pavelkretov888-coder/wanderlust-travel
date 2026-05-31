@@ -1,34 +1,38 @@
 import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
-import { FaPlaneDeparture, FaWallet, FaShieldAlt } from 'react-icons/fa';
+import { Container } from 'react-bootstrap';
 import HeroSlider from '../components/Slider/HeroSlider';
+import CountdownTimer from '../components/Home/CountdownTimer';
+import Reviews from '../components/Home/Reviews';
 
-const Home = () => (
-  <div className="content-wrapper">
-    <HeroSlider />
-    
-    {/* Секция с фото на фоне */}
-    <div style={{ 
-      backgroundImage: 'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://picsum.photos/1600/600?nature)',
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      padding: '100px 20px',
-      color: 'white',
-      textAlign: 'center',
-      marginBottom: '50px'
-    }}>
-      <h1 className="display-3 fw-bold">Мир ждет вас</h1>
-      <p className="lead fs-3">Путешествуйте с комфортом и Wanderlust</p>
-    </div>
+const Home = () => {
+  // Установите дату окончания акции (например, через 10 дней от текущего момента)
+  const promoDate = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000);
 
-    <Container className="py-5">
-      <Row className="g-4 mb-5">
-        <Col md={4}><div className="p-4 shadow-sm text-center"><FaPlaneDeparture size={40} color="#0d6efd" className="mb-3"/><h3>Выбор</h3><p>500+ направлений.</p></div></Col>
-        <Col md={4}><div className="p-4 shadow-sm text-center"><FaWallet size={40} color="#0d6efd" className="mb-3"/><h3>Цены</h3><p>Честно и прозрачно.</p></div></Col>
-        <Col md={4}><div className="p-4 shadow-sm text-center"><FaShieldAlt size={40} color="#0d6efd" className="mb-3"/><h3>Надежность</h3><p>С 2016 года.</p></div></Col>
-      </Row>
-    </Container>
-  </div>
-);
+  return (
+    <>
+      {/* 1. Герой-слайдер (п. 3.1 ТЗ) */}
+      <HeroSlider />
+
+      <Container className="my-5">
+        {/* 2. Таймер акции (п. 3.4 ТЗ) */}
+        <section className="text-center mb-5">
+          <h2>До конца акции осталось:</h2>
+          <CountdownTimer targetDate={promoDate} />
+        </section>
+
+        {/* 3. Отзывы (п. 3.5 ТЗ) */}
+        <section className="mb-5">
+          <Reviews />
+        </section>
+
+        {/* Дополнительный контент можно добавить здесь */}
+        <section className="text-center">
+          <h3>Добро пожаловать в Wanderlust!</h3>
+          <p>Мы предлагаем лучшие туры по всему миру.</p>
+        </section>
+      </Container>
+    </>
+  );
+};
 
 export default Home;

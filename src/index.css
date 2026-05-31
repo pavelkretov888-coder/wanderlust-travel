@@ -17,3 +17,13 @@ footer {
   padding: 20px 0;
   text-align: center;
 }
+:root {
+  --main-blue: #1A3C5E;
+  --main-cyan: #00A8CC;
+}
+
+/* Примените эти переменные в стилях к заголовкам или кнопкам */
+h1, h2, h3 { color: var(--main-blue); }
+.btn-primary { background-color: var(--main-blue); border: none; }
+.btn-warning { background-color: var(--main-cyan); color: #fff; border: none; }
+
